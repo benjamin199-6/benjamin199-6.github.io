@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Benjamin Kirchler — Researcher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --white:   #ffffff;
+      --off:     #f5f5f7;
+      --ink:     #1d1d1f;
+      --mid:     #6e6e73;
+      --light:   #d2d2d7;
+      --accent:  #0a2463;
+      --accent2: #c9a84c;
+      --radius:  14px;
+      --trans:   0.32s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--white);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal {
+      opacity: 0; transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5vw; height: 60px;
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0,0,0,0.07);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700;
+      letter-spacing: -0.02em; color: var(--accent);
+    }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.85rem; color: var(--mid); transition: color var(--trans); }
+    .nav-links a:hover { color: var(--ink); }
+
+    /* HERO */
+    #hero {
+      min-height: 100vh;
+      display: flex; flex-direction: column; justify-content: center;
+      padding: 120px 5vw 80px;
+      position: relative; overflow: hidden;
+    }
+    .hero-eyebrow {
+      font-size: 0.78rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: 1.4rem;
+      animation: fadeUp 0.8s ease both;
+    }
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5.2rem);
+      font-weight: 700; line-height: 1.05;
+      letter-spacing: -0.03em; color: var(--ink);
+      max-width: 780px;
+      animation: fadeUp 0.8s 0.1s ease both;
+    }
+    .hero-name em { font-style: italic; color: var(--accent); }
+    .hero-sub {
+      margin-top: 1.8rem;
+      font-size: clamp(1rem, 1.5vw, 1.15rem);
+      font-weight: 300; color: var(--mid);
+      max-width: 540px; line-height: 1.75;
+      animation: fadeUp 0.8s 0.2s ease both;
+    }
+    .hero-affils {
+      margin-top: 1.2rem;
+      display: flex; flex-wrap: wrap; gap: 0.6rem;
+      animation: fadeUp 0.8s 0.28s ease both;
+    }
+    .affil-badge {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      font-size: 0.78rem; font-weight: 500;
+      color: var(--accent); background: rgba(10,36,99,0.06);
+      padding: 0.3rem 0.9rem; border-radius: 980px;
+    }
+    .hero-ctas {
+      margin-top: 2.6rem; display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.8s 0.36s ease both;
+    }
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.75rem 1.8rem; background: var(--accent); color: #fff;
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+      border-radius: 980px;
+      transition: background var(--trans), transform var(--trans);
+    }
+    .btn-primary:hover { background: #0d2e7a; transform: scale(1.03); }
+    .btn-ghost {
+      display: inline-flex; align-items: center; gap: 0.4rem;
+      padding: 0.75rem 1.8rem; background: transparent; color: var(--accent);
+      font-family: 'DM Sans', sans-serif; font-size: 0.85rem; font-weight: 500;
+      border: 1.5px solid var(--accent); border-radius: 980px;
+      transition: background var(--trans), color var(--trans), transform var(--trans);
+    }
+    .btn-ghost:hover { background: var(--accent); color: #fff; transform: scale(1.03); }
+    .hero-line {
+      position: absolute; bottom: 0; left: 5vw;
+      width: 1px; height: 90px;
+      background: linear-gradient(to bottom, transparent, var(--light));
+    }
+
+    /* SECTIONS */
+    section { padding: 100px 5vw; }
+    section:nth-child(even) { background: var(--off); }
+    .section-label {
+      font-size: 0.75rem; font-weight: 500;
+      letter-spacing: 0.15em; text-transform: uppercase;
+      color: var(--accent2); margin-bottom: 0.5rem;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.8rem, 3vw, 2.5rem);
+      font-weight: 700; letter-spacing: -0.025em; line-height: 1.15;
+      color: var(--ink); margin-bottom: 3rem; max-width: 600px;
+    }
+
+    /* ABOUT */
+    #about .about-grid {
+      display: grid; grid-template-columns: 240px 1fr;
+      gap: 5vw; align-items: start;
+    }
+    .about-photo {
+      width: 100%; aspect-ratio: 3/4;
+      background: var(--light); border-radius: var(--radius);
+      overflow: hidden; display: flex; align-items: center;
+      justify-content: center; font-size: 0.8rem; color: var(--mid);
+      text-align: center; padding: 1rem;
+    }
+    .about-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .about-body p {
+      font-size: 1.05rem; line-height: 1.82;
+      color: var(--mid); margin-bottom: 1.3rem; font-weight: 300;
+    }
+    .about-body p strong { color: var(--ink); font-weight: 500; }
+    .about-stats { display: flex; gap: 2.5rem; margin-top: 2.5rem; flex-wrap: wrap; }
+    .stat { display: flex; flex-direction: column; }
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem; font-weight: 700; color: var(--accent); line-height: 1;
+    }
+    .stat-label { font-size: 0.8rem; color: var(--mid); margin-top: 0.3rem; }
+
+    /* PUBLICATIONS */
+    #publications .pub-list { display: flex; flex-direction: column; }
+    .pub-item {
+      display: grid; grid-template-columns: 68px 1fr auto;
+      gap: 1.4rem; align-items: baseline;
+      padding: 1.6rem 0; border-bottom: 1px solid var(--light);
+    }
+    .pub-item:first-child { border-top: 1px solid var(--light); }
+    .pub-item:hover .pub-title { color: var(--accent); }
+    .pub-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.9rem; color: var(--mid); font-style: italic;
+    }
+    .pub-title {
+      font-size: 0.97rem; font-weight: 500; color: var(--ink);
+      line-height: 1.55; transition: color var(--trans);
+    }
+    .pub-journal { font-size: 0.8rem; color: var(--mid); margin-top: 0.25rem; }
+    .pub-tags { display: flex; gap: 0.4rem; flex-wrap: wrap; justify-content: flex-end; }
+    .tag {
+      font-size: 0.68rem; font-weight: 500; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 0.18rem 0.6rem;
+      border-radius: 980px; border: 1px solid var(--light);
+      color: var(--mid); white-space: nowrap;
+    }
+    .tag.lead { border-color: var(--accent); color: var(--accent); }
+
+    /* PROJECTS */
+    #projects .projects-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 1.4rem;
+    }
+    .project-card {
+      background: var(--white); border-radius: var(--radius);
+      padding: 1.8rem; border: 1px solid var(--light);
+      transition: transform var(--trans), box-shadow var(--trans), border-color var(--trans);
+      display: flex; flex-direction: column; gap: 0.9rem;
+    }
+    .project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 16px 48px rgba(0,0,0,0.08);
+      border-color: transparent;
+    }
+    .project-icon {
+      width: 42px; height: 42px; background: var(--off);
+      border-radius: 10px; display: flex; align-items: center;
+      justify-content: center; font-size: 1.2rem;
+    }
+    .project-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--ink); line-height: 1.35;
+    }
+    .project-desc { font-size: 0.83rem; color: var(--mid); line-height: 1.72; font-weight: 300; flex: 1; }
+    .project-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 0.9rem; border-top: 1px solid var(--off);
+    }
+    .project-status {
+      font-size: 0.68rem; font-weight: 600; text-transform: uppercase;
+      letter-spacing: 0.08em; color: var(--accent2);
+    }
+    .project-link {
+      font-size: 0.8rem; color: var(--accent); font-weight: 500;
+      display: flex; align-items: center; gap: 0.3rem;
+      transition: gap var(--trans);
+    }
+    .project-card:hover .project-link { gap: 0.6rem; }
+
+    /* DATA */
+    #data .data-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    .data-card {
+      background: var(--white); border: 1px solid var(--light);
+      border-radius: var(--radius); padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 0.7rem;
+      transition: transform var(--trans), box-shadow var(--trans);
+    }
+    .data-card:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(0,0,0,0.07); }
+    .data-type {
+      font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--accent);
+    }
+    .data-name { font-size: 0.97rem; font-weight: 500; color: var(--ink); line-height: 1.4; }
+    .data-meta { font-size: 0.8rem; color: var(--mid); font-weight: 300; }
+    .data-cta { margin-top: auto; font-size: 0.8rem; font-weight: 500; color: var(--accent); display: flex; align-items: center; gap: 0.3rem; }
+
+    /* CV */
+    #cv { background: var(--accent) !important; }
+    #cv .section-label { color: var(--accent2); }
+    #cv .section-title { color: #fff; }
+    .cv-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 2rem; }
+    .cv-text p { color: rgba(255,255,255,0.6); font-size: 1rem; font-weight: 300; line-height: 1.75; max-width: 480px; }
+    .btn-cv {
+      display: inline-flex; align-items: center; gap: 0.7rem;
+      padding: 1rem 2.4rem; background: var(--accent2); color: var(--ink);
+      font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 600;
+      border-radius: 980px; white-space: nowrap;
+      transition: transform var(--trans), box-shadow var(--trans);
+    }
+    .btn-cv:hover { transform: scale(1.04); box-shadow: 0 8px 32px rgba(0,0,0,0.2); }
+
+    /* FOOTER */
+    footer {
+      padding: 3.5rem 5vw 2.5rem;
+      border-top: 1px solid var(--light);
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 1.5rem;
+    }
+    .footer-name { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--accent); }
+    .footer-links { display: flex; gap: 1.6rem; list-style: none; flex-wrap: wrap; }
+    .footer-links a { font-size: 0.83rem; color: var(--mid); transition: color var(--trans); }
+    .footer-links a:hover { color: var(--ink); }
+    .footer-copy { font-size: 0.78rem; color: var(--light); }
+
+    @media (max-width: 768px) {
+      nav { padding: 0 6vw; }
+      .nav-links { display: none; }
+      section { padding: 70px 6vw; }
+      #about .about-grid { grid-template-columns: 1fr; }
+      .pub-item { grid-template-columns: 55px 1fr; }
+      .pub-tags { display: none; }
+      .cv-inner { flex-direction: column; }
+      footer { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="nav-logo">Benjamin Kirchler</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#data">Data & Tools</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="mailto:kirchler@energieinstitut-linz.at">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section id="hero">
+    <p class="hero-eyebrow">Energy Economics · Behavioural Research · Applied Economics</p>
+    <h1 class="hero-name">
+      Understanding the human<br>side of the <em>energy transition.</em>
+    </h1>
+    <p class="hero-sub">
+      PhD candidate and researcher working at the intersection of energy economics,
+      behavioural science, and energy policy — studying how people engage with,
+      resist, and drive the transition to sustainable energy systems.
+    </p>
+    <div class="hero-affils">
+      <span class="affil-badge">🎓 PhD Candidate · WU Vienna</span>
+      <span class="affil-badge">🔬 Research Associate · Energieinstitut JKU Linz</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="#publications" class="btn-primary">See my research ↓</a>
+      <a href="#cv" class="btn-ghost">Download CV</a>
+    </div>
+    <div class="hero-line"></div>
+  </section>
+
+  <section id="about">
+    <p class="section-label reveal">About</p>
+    <div class="about-grid">
+      <div class="about-photo reveal">
+        <!-- Replace with: <img src="photo.jpg" alt="Benjamin Kirchler"> -->
+        <span>Add your photo here<br><br><code>photo.jpg</code></span>
+      </div>
+      <div class="about-body reveal">
+        <h2 class="section-title">Rigorous evidence<br>for the energy transition.</h2>
+        <p>
+          I am a <strong>PhD candidate at WU Vienna</strong> (Vienna University of Economics and Business)
+          and a <strong>Research Associate in Energy Economics</strong> at the
+          Energieinstitut an der JKU Linz, where I have been working since November 2021.
+        </p>
+        <p>
+          My research focuses on <strong>household energy behaviour</strong>, behavioural interventions,
+          energy citizenship, and the socio-economic dimensions of the clean energy transition.
+          I combine field experiments, randomised controlled trials, and empirical methods
+          to generate policy-relevant evidence for a sustainable energy future.
+        </p>
+        <p>
+          Before joining the Energieinstitut, I worked as a tutor at the Institute of Finance and
+          Public Economics and as a research assistant at the Institute of Marketing and Consumer
+          Research at WU Vienna.
+        </p>
+        <div class="about-stats">
+          <div class="stat"><span class="stat-num">11</span><span class="stat-label">Publications</span></div>
+          <div class="stat"><span class="stat-num">76+</span><span class="stat-label">Citations</span></div>
+          <div class="stat"><span class="stat-num">6</span><span class="stat-label">Active Projects</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="publications">
+    <p class="section-label reveal">Publications</p>
+    <h2 class="section-title reveal">Peer-reviewed work<br>& working papers.</h2>
+    <div class="pub-list reveal">
+
+      <div class="pub-item">
+        <span class="pub-year">2026</span>
+        <div>
+          <p class="pub-title">Belonging drives investment intentions: Emotional attachment in sustainable crowdfunding for community energy projects</p>
+          <p class="pub-journal">Energy Research & Social Science, 132, 104532 · with A. Kollmann, J. Reichl, J.J. Cohen</p>
+        </div>
+        <div class="pub-tags"><span class="tag lead">Lead</span><span class="tag">Crowdfunding</span></div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2025</span>
+        <div>
+          <p class="pub-title">More Information, Less Power: Field Experimental Evidence on the Effect of Information Provision on Residential Electricity Consumption</p>
+          <p class="pub-journal">Working Paper · with A. Kollmann, J. Reichl</p>
+        </div>
+        <div class="pub-tags"><span class="tag lead">Lead</span><span class="tag">Field Experiment</span></div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2025</span>
+        <div>
+          <p class="pub-title">Unveiling the power of social norms interventions: Investigating energy savings behavior in an Italian energy cooperative</p>
+          <p class="pub-journal">Energy Research & Social Science, 122, 103989</p>
+        </div>
+        <div class="pub-tags"><span class="tag">Social Norms</span><span class="tag">RCT</span></div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2025</span>
+        <div>
+          <p class="pub-title">Participation as a pathway to procedural justice: A review of energy initiatives across eight European countries</p>
+          <p class="pub-journal">Energy Research & Social Science, 122, 103982</p>
+        </div>
+        <div class="pub-tags"><span class="tag">Energy Citizenship</span></div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2025</span>
+        <div>
+          <p class="pub-title">Advancing Realistic Estimations of Behavioural Interventions: A Large-Scale Real-World Experiment on Electricity Consumption Reduction in Europe</p>
+          <p class="pub-journal">SSRN 5146234 · with C. Klöckner et al.</p>
+        </div>
+        <div class="pub-tags"><span class="tag">Preprint</span><span class="tag">RCT</span></div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2025</span>
+        <div>
+          <p class="pub-title">Assessing the impact of structural change in sustainable consumption and lifestyles research</p>
+          <p class="pub-journal">Consumption and Society, 4(1), 122–140</p>
+        </div>
+        <div class="pub-tags"><span class="tag">Consumption</span></div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2025</span>
+        <div>
+          <p class="pub-title">The legal, regulatory and institutional dimensions in the emergence of energy citizenship</p>
+          <p class="pub-journal">with A. Veseli, A. Kollmann</p>
+        </div>
+        <div class="pub-tags"><span class="tag">Energy Law</span></div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2024</span>
+        <div>
+          <p class="pub-title">Social Reference Points Shape Decisions under Uncertainty</p>
+          <p class="pub-journal">Working Paper · with E. Kirchler</p>
+        </div>
+        <div class="pub-tags"><span class="tag lead">Lead</span><span class="tag">Behavioural Econ</span></div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2024</span>
+        <div>
+          <p class="pub-title">Behavioural insights into energy consumption in times of crisis</p>
+          <p class="pub-journal">Energy Research & Social Science, 117, 103744 · with A. Kollmann, A. Sinea, C. Volintiru</p>
+        </div>
+        <div class="pub-tags"><span class="tag lead">Lead</span><span class="tag">Field Experiment</span></div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2024</span>
+        <div>
+          <p class="pub-title">Promoting electricity conservation through behavior change: A study protocol for a web-based multiple-arm parallel randomized controlled trial</p>
+          <p class="pub-journal">PloS ONE, 19(3), e0293683</p>
+        </div>
+        <div class="pub-tags"><span class="tag">RCT</span><span class="tag">Protocol</span></div>
+      </div>
+
+      <div class="pub-item">
+        <span class="pub-year">2024</span>
+        <div>
+          <p class="pub-title">Empowering energy citizenship: Exploring dimensions and drivers in citizen engagement during the energy transition</p>
+          <p class="pub-journal">Energy Reports, 11, 1894–1909</p>
+        </div>
+        <div class="pub-tags"><span class="tag">Energy Citizenship</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <p class="section-label reveal">Projects</p>
+    <h2 class="section-title reveal">Active research<br>& funded projects.</h2>
+    <div class="projects-grid reveal">
+
+      <div class="project-card">
+        <div class="project-icon">⚡</div>
+        <p class="project-title">CURE</p>
+        <p class="project-desc">Conceptualizing and Understanding Resistance against Energy Policy and Technology. Investigating the social and psychological roots of public resistance to energy transitions.</p>
+        <div class="project-footer">
+          <span class="project-status">Active · 2022–2026</span>
+          <a href="https://energieinstitut-linz.at/en/project/conceptualizing-and-understanding-resistance-against-energy-policy-and-technology/" target="_blank" class="project-link">Details →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🔌</div>
+        <p class="project-title">INNOnet</p>
+        <p class="project-desc">Designing and testing load-variable grid tariffs with over 1,000 households across three demonstration areas in Austria to unlock household-level flexibility for grid operators.</p>
+        <div class="project-footer">
+          <span class="project-status">Active · 2023–2026</span>
+          <a href="https://energieinstitut-linz.at/en/project/interaktive-netzoptimierung-und-netztarife/" target="_blank" class="project-link">Details →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🌍</div>
+        <p class="project-title">MultiFutures</p>
+        <p class="project-desc">Multidimensional Transition Pathway Analysis for Sustainable Futures. Exploring alternative paradigms and innovative scenario development for the energy transition.</p>
+        <div class="project-footer">
+          <span class="project-status">Active · 2024–2027</span>
+          <a href="https://energieinstitut-linz.at/en/project/multidimensional-transition-pathway-analysis-for-sustainable-futures-exploring-alternative-paradigms-and-broadening-policy-options-through-innovative-scenario-development/" target="_blank" class="project-link">Details →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">🤖</div>
+        <p class="project-title">POWERCAST</p>
+        <p class="project-desc">Prediction and Optimization of Power Loads Using AI Forecasting Models for Cost and Supply-efficient Power Grids.</p>
+        <div class="project-footer">
+          <span class="project-status">Active · 2024–2027</span>
+          <a href="https://energieinstitut-linz.at/en/project/prediction-and-optimization-of-power-loads-using-ai-forecasting-models-for-costand-supply-efficient-power-grids/" target="_blank" class="project-link">Details →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">⚖️</div>
+        <p class="project-title">ADJUST</p>
+        <p class="project-desc">Adjusting policy measures to achieve a Just transition, preventing inequalities and fostering solidary participation across European communities.</p>
+        <div class="project-footer">
+          <span class="project-status">Active · 2025–2028</span>
+          <a href="https://energieinstitut-linz.at/en/project/adjusting-policy-measures-to-achieve-a-just-transition-preventing-inequalities-and-fostering-solidary-participation/" target="_blank" class="project-link">Details →</a>
+        </div>
+      </div>
+
+      <div class="project-card">
+        <div class="project-icon">💧</div>
+        <p class="project-title">HI2 Valley</p>
+        <p class="project-desc">Hydrogen Industrial Inland Valley. A long-term project on the economic and systemic integration of hydrogen in industrial inland regions of Austria.</p>
+        <div class="project-footer">
+          <span class="project-status">Active · 2025–2030</span>
+          <a href="https://energieinstitut-linz.at/en/project/hydrogen-industrial-inland-valley/" target="_blank" class="project-link">Details →</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="data">
+    <p class="section-label reveal">Data & Tools</p>
+    <h2 class="section-title reveal">Research profiles<br>& replication resources.</h2>
+    <div class="data-grid reveal">
+
+      <div class="data-card">
+        <span class="data-type">Profile</span>
+        <p class="data-name">Google Scholar</p>
+        <p class="data-meta">Full publication list & citation metrics</p>
+        <a href="https://scholar.google.de/citations?hl=de&user=ylPRkvQAAAAJ" target="_blank" class="data-cta">Open profile ↗</a>
+      </div>
+
+      <div class="data-card">
+        <span class="data-type">Profile</span>
+        <p class="data-name">ResearchGate</p>
+        <p class="data-meta">15 publications · 76 citations</p>
+        <a href="https://www.researchgate.net/profile/Benjamin-Kirchler" target="_blank" class="data-cta">Open profile ↗</a>
+      </div>
+
+      <div class="data-card">
+        <span class="data-type">ORCID</span>
+        <p class="data-name">ORCID</p>
+        <p class="data-meta">0000-0003-2283-6389</p>
+        <a href="https://orcid.org/0000-0003-2283-6389" target="_blank" class="data-cta">Open ORCID ↗</a>
+      </div>
+
+      <div class="data-card">
+        <span class="data-type">Preprint</span>
+        <p class="data-name">Advancing Realistic Estimations of Behavioural Interventions</p>
+        <p class="data-meta">SSRN 5146234 · Large-scale RCT across Europe</p>
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5146234" target="_blank" class="data-cta">SSRN ↗</a>
+      </div>
+
+      <div class="data-card">
+        <span class="data-type">Preprint</span>
+        <p class="data-name">Social Reference Points Shape Decisions under Uncertainty</p>
+        <p class="data-meta">SSRN 4843941 · with E. Kirchler</p>
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4843941" target="_blank" class="data-cta">SSRN ↗</a>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="cv">
+    <div class="cv-inner">
+      <div class="cv-text reveal">
+        <p class="section-label">Curriculum Vitae</p>
+        <h2 class="section-title">Academic record &<br>research experience.</h2>
+        <p>
+          Download my CV for a full overview of my education, research positions,
+          funded projects, conference presentations, and teaching experience.
+        </p>
+      </div>
+      <a href="https://energieinstitut-linz.at/wp-content/uploads/2023/04/Kirchler_CV_eng-tabellarisch.pdf"
+         class="btn-cv reveal" target="_blank">
+        ↓ Download CV (PDF)
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <span class="footer-name">Benjamin Kirchler</span>
+    <ul class="footer-links">
+      <li><a href="mailto:kirchler@energieinstitut-linz.at">Email</a></li>
+      <li><a href="https://scholar.google.de/citations?hl=de&user=ylPRkvQAAAAJ" target="_blank">Google Scholar</a></li>
+      <li><a href="https://orcid.org/0000-0003-2283-6389" target="_blank">ORCID</a></li>
+      <li><a href="https://www.researchgate.net/profile/Benjamin-Kirchler" target="_blank">ResearchGate</a></li>
+      <li><a href="https://www.linkedin.com/in/benjamin-kirchler-036922196/" target="_blank">LinkedIn</a></li>
+      <li><a href="https://energieinstitut-linz.at/en/team/benjamin-kirchler-msc/" target="_blank">Energieinstitut</a></li>
+    </ul>
+    <span class="footer-copy">© 2026 Benjamin Kirchler</span>
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          e.target.querySelectorAll('.project-card, .data-card, .pub-item').forEach((child, i) => {
+            child.style.transitionDelay = `${i * 0.07}s`;
+            child.classList.add('reveal', 'visible');
+          });
+        }
+      });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
